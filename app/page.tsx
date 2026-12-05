@@ -11,6 +11,9 @@ export default function Home() {
         <li>
           <Link href="/routing">Routing</Link>
         </li>
+        <li>
+          <Link href="/env">Environment Variables</Link>
+        </li>
       </ul>
     </div>
   );
