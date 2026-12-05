@@ -34,27 +34,20 @@ docker build \
 ### 2. Run the Container
 
 ```bash
-docker run --rm -d -p 3000:3000 --name container-nextjs-sandbox image-nextjs-sandbox
-```
-
-- `--rm` — automatically remove the container when it stops
-- `-d` — run in detached mode
-- `-p 3000:3000` — map container port to host port
-- `--name container-nextjs-sandbox` — container name
-- `image-nextjs-sandbox` — image name
-
-**With runtime environment variables**
-
-```bash
 docker run --rm -d -p 3000:3000 \
   -e GREETING="Hello from docker run" \
   -e API_SECRET="secret-from-docker" \
   --name container-nextjs-sandbox image-nextjs-sandbox
 ```
 
+- `--rm` — automatically remove the container when it stops
+- `-d` — run in detached mode
+- `-p 3000:3000` — map container port to host port
 - `-e NAME=value` — sets a server-only variable at runtime, overrides `.env` / `.env.production`
-- no rebuild needed, but only **dynamic** routes read the new value
-- `-e NEXT_PUBLIC_*` has **no effect** — those values were inlined at build time
+  - no rebuild needed, but only **dynamic** routes read the new value
+  - `-e NEXT_PUBLIC_*` has **no effect** — those values were inlined at build time
+- `--name container-nextjs-sandbox` — container name
+- `image-nextjs-sandbox` — image name
 
 ### 3. Check the Application
 
